@@ -226,18 +226,8 @@ def run_h10(client, dry_run: bool) -> dict:
     trade_log = load_trade_log()
     is_report = compute_shortfall_report(trade_log)
 
-    # QUA-1011: strategy ledger value on the $5,000 base. The runner owns the
-    # canonical equity.csv (rich columns), so the pipeline must not rewrite it.
-    strategy_value = None
-    if not dry_run:
-        strategy_value = compute_strategy_value(client, trade_log)
-        fills = sum(1 for r in exec_log if r.get("fill_qty"))
-        write_canonical_equity(strategy_value, len(UNIVERSE), fills)
-
     return {
         "strategy": STRATEGY_NAME,
-        "strategy_value": strategy_value,
-        "equity_written": strategy_value is not None,
         "signals": {k: v for k, v in signals.items() if k not in ("timestamp",)},
         "execution": exec_log,
         "trade_log": trade_log,
@@ -274,8 +264,18 @@ def run_testmomentum(client, dry_run: bool) -> dict:
     trade_log = load_trade_log()
     is_report = compute_shortfall_report(trade_log)
 
+    # QUA-1011: strategy ledger value on the $5,000 base. The runner owns the
+    # canonical equity.csv (rich columns), so the pipeline must not rewrite it.
+    strategy_value = None
+    if not dry_run:
+        strategy_value = compute_strategy_value(client, trade_log)
+        fills = sum(1 for r in exec_log if r.get("fill_qty"))
+        write_canonical_equity(strategy_value, len(UNIVERSE), fills)
+
     return {
         "strategy": STRATEGY_NAME,
+        "strategy_value": strategy_value,
+        "equity_written": strategy_value is not None,
         "signals": signals,
         "execution": exec_log,
         "trade_log": trade_log,
