@@ -112,6 +112,10 @@ def execute_signals(
     buy_tickers  = set(signals.get("buy", []))
     execution_log = []
 
+    # QUA-1016: a pending order (e.g. queued over a market closure) locks qty and
+    # makes close return 403; a repeat buy doubles exposure. Skip tickers with open orders.
+    pending = set() if dry_run else {o.get("symbol") for o in client.get_open_orders()}
+
     for ticker in UNIVERSE:
         in_buy = ticker in buy_tickers
         target_notional = compute_target_notional(ticker, in_buy)
@@ -135,7 +139,11 @@ def execute_signals(
             "dry_run":          dry_run,
         }
 
-        if in_buy and not has_position:
+        if ticker in pending:
+            entry_record["action"] = "skip_pending_order"
+            logger.warning(f"Open order already pending for {ticker}; skipping")
+
+        elif in_buy and not has_position:
             entry_record["action"] = "buy"
             logger.info(f"Signal: LONG {ticker} (notional=${target_notional:.0f})")
 
