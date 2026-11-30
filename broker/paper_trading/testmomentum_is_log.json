@@ -1,0 +1,41 @@
+{
+  "schema": "agents/engineering-director/AGENTS.md IS Tracking Schema; IS bps sign-adjusted, positive=worse than backtest",
+  "weeks": [
+    {
+      "week_of": "2026-11-23",
+      "fills": [
+        {
+          "trade_id": "ad82c6dd-2a4d-40e3-8a5d-b5597bcad3c7",
+          "strategy": "TestMomentum",
+          "ticker": "XLK",
+          "side": "sell",
+          "leg": "exit",
+          "signal_date": "2026-11-25",
+          "exit_backtest_price": 155.82,
+          "exit_paper_price": 158.441802,
+          "exit_is_bps": -168.26,
+          "fill_qty": 16.647880732,
+          "filled_at": "2026-11-27T14:33:54Z",
+          "backtest_price_basis": "2026-11-25 daily close (Alpaca IEX bars, raw); assumed, no documented TestMomentum fill convention"
+        },
+        {
+          "trade_id": "2cbbc7d2-04b2-4580-b80c-bbbc986e95b9",
+          "strategy": "TestMomentum",
+          "ticker": "XLV",
+          "side": "buy",
+          "leg": "entry",
+          "signal_date": "2026-11-25",
+          "entry_backtest_price": 183.61,
+          "entry_paper_price": 183.578771,
+          "entry_is_bps": -1.7,
+          "fill_qty": 13.618077865,
+          "filled_at": "2026-11-27T14:35:11Z",
+          "backtest_price_basis": "2026-11-25 daily close (Alpaca IEX bars, raw); assumed, no documented TestMomentum fill convention"
+        }
+      ],
+      "mean_is_bps": -84.98,
+      "max_is_bps": -1.7,
+      "fraction_gt_10bps": 0.0
+    }
+  ]
+}
