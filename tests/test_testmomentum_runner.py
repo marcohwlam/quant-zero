@@ -6,7 +6,7 @@ import pytest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from broker.paper_trading import testmomentum_paper_runner as r
+from broker.paper_trading import testmomentum_paper_runner as r  # noqa: E402
 
 
 class FakeClient:
