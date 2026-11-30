@@ -42,11 +42,14 @@ STALENESS_HOURS = {
 
 def is_stale(meta: dict, asset_class: str, now_utc: datetime) -> bool:
     """Return True when meta.last_update is older than the asset-class threshold."""
-    last_update_str = meta.get("last_update", "")
+    # Runners write "last_update"; the orchestrator pipeline writes "last_updated" (naive, local time).
+    last_update_str = meta.get("last_update") or meta.get("last_updated") or ""
     if not last_update_str:
         return True
     try:
         last_update = datetime.fromisoformat(last_update_str.replace("Z", "+00:00"))
+        if last_update.tzinfo is None:
+            last_update = last_update.astimezone()
         threshold = timedelta(hours=STALENESS_HOURS.get(asset_class, 26))
         return (now_utc - last_update) > threshold
     except (ValueError, TypeError):
@@ -197,7 +200,7 @@ def build_leaderboard_row(strat: dict, meta: dict, paper_sharpe, stale: bool) ->
         "demotion_threshold_pct": round(demotion_pct, 2),
         "warning_threshold_pct": round(warning_pct, 2),
         "alert": alert,
-        "last_update": meta.get("last_update"),
+        "last_update": meta.get("last_update") or meta.get("last_updated"),
         "is_stale": stale,
         "paper_start_date": strat.get("paper_start_date"),
     }
@@ -243,7 +246,7 @@ def build_alerts(strategies: list, metas: dict, stales: dict, portfolio_dd: floa
                 "type": "strategy_stale",
                 "severity": "WARNING",
                 "strat_id": strat_id,
-                "message": f"Strategy data stale. Last update: {meta.get('last_update', 'unknown')}",
+                "message": f"Strategy data stale. Last update: {meta.get('last_update') or meta.get('last_updated') or 'unknown'}",
                 "timestamp": now_iso,
             })
         if current_dd >= demotion_pct:
