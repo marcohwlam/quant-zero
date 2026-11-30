@@ -54,6 +54,7 @@ logger = logging.getLogger(__name__)
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 from broker.alpaca_client import AlpacaClient
+from broker.paper_trading import state_guard
 from strategies.test_momentum import get_live_signals, PARAMETERS
 
 # ── Constants ──────────────────────────────────────────────────────────────────
@@ -274,6 +275,7 @@ def write_canonical_equity(account_value: float, signal_count: int, trade_count:
     except FileNotFoundError:
         pass
 
+    state_guard.check_equity_base(eq_path, rows)  # QUA-1034
     # Skip legacy rows holding raw Alpaca account equity (~$100k).
     rows = [r for r in rows if 0 < float(r.get("portfolio_value", 0) or 0) < INITIAL_CAPITAL * 2]
     if rows:
@@ -380,6 +382,7 @@ def write_canonical_meta(
             existing = _json.load(f)
     except (FileNotFoundError, Exception):
         pass
+    state_guard.check_meta_base(meta_path, existing)  # QUA-1034
 
     portfolio_value = account_value if account_value > 0 else INITIAL_CAPITAL
     prev_peak = float(existing.get("peak_value", INITIAL_CAPITAL) or INITIAL_CAPITAL)

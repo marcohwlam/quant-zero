@@ -54,6 +54,7 @@ logger = logging.getLogger(__name__)
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 from broker.alpaca_client import AlpacaClient
+from broker.paper_trading import state_guard
 from strategies.h10_crypto_eql_reversal import run_strategy as run_backtest, PARAMETERS
 
 # ── Constants ──────────────────────────────────────────────────────────────────
@@ -459,6 +460,7 @@ def write_canonical_equity(account_value: float, signal_count: int, trade_count:
     except FileNotFoundError:
         pass
 
+    state_guard.check_equity_base(eq_path, rows)  # QUA-1034
     # Compute running state from last CLEAN (strat-level) row only.
     # Rows with raw Alpaca account equity (~$100k) are skipped to prevent
     # artificial daily_pnl spikes when contaminated rows precede clean ones.
@@ -579,6 +581,7 @@ def write_canonical_meta(
             existing = json.load(f)
     except (FileNotFoundError, json.JSONDecodeError):
         pass
+    state_guard.check_meta_base(meta_path, existing)  # QUA-1034
 
     portfolio_value = account_value if account_value > 0 else INITIAL_CAPITAL
     # account_baseline persisted across runs so peak/drawdown track strategy P&L, not Alpaca equity
