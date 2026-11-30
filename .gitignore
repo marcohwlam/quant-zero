@@ -37,3 +37,14 @@ Thumbs.db
 # Testing artifacts
 backtests/test-artifacts/
 backtests/test/
+
+# Local data caches (regenerable, 460MB+; fetch scripts are tracked)
+backtests/h64_cache/
+backtests/h93_cache/
+pipelines/data/h63_cache/
+research/data_cache/
+strategies/data/h62/
+
+# Claude Code local state
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
