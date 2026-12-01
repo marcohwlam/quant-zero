@@ -1,12 +1,12 @@
 {
   "strat_id": "bollinger_band_mean_reversion_v1",
   "strategy_name": "TestMomentum ETF Momentum",
-  "last_updated": "2026-11-27T15:00:15.015802",
-  "run_date": "2026-11-27",
+  "last_updated": "2026-12-01T15:00:26.692494",
+  "run_date": "2026-12-01",
   "dry_run": false,
-  "portfolio_value": 4831.392715,
+  "portfolio_value": 4823.837927,
   "signals": {
-    "date": "2026-11-27",
+    "date": "2026-12-01",
     "buy": [
       "XLE",
       "XLV"
@@ -20,14 +20,14 @@
       "XLK"
     ],
     "momentum_scores": {
-      "SPY": 0.073201,
-      "QQQ": 0.046016,
-      "IWM": 0.10799,
-      "DIA": 0.079274,
-      "XLF": 0.092522,
-      "XLE": 0.413754,
-      "XLK": 0.116659,
-      "XLV": 0.176226
+      "SPY": 0.084047,
+      "QQQ": 0.067812,
+      "IWM": 0.111074,
+      "DIA": 0.078799,
+      "XLF": 0.083195,
+      "XLE": 0.415014,
+      "XLK": 0.136749,
+      "XLV": 0.182131
     }
   },
   "is_report": {

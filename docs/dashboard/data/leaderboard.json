@@ -12,9 +12,9 @@
     "current_drawdown_pct": 0.0,
     "demotion_threshold_pct": 16.1,
     "warning_threshold_pct": 10.7,
-    "alert": "WARNING",
-    "last_update": null,
-    "is_stale": true,
+    "alert": "OK",
+    "last_update": "2026-11-30T15:01:03.708003",
+    "is_stale": false,
     "paper_start_date": "2026-03-16"
   },
   {
@@ -30,9 +30,9 @@
     "current_drawdown_pct": 0.0,
     "demotion_threshold_pct": 18.0,
     "warning_threshold_pct": 12.0,
-    "alert": "WARNING",
-    "last_update": null,
-    "is_stale": true,
+    "alert": "OK",
+    "last_update": "2026-11-30T15:01:05.432033",
+    "is_stale": false,
     "paper_start_date": "2026-03-16"
   }
 ]
