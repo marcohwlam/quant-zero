@@ -13,7 +13,7 @@
     "demotion_threshold_pct": 16.1,
     "warning_threshold_pct": 10.7,
     "alert": "OK",
-    "last_update": "2026-11-30T15:01:03.708003",
+    "last_update": "2026-12-07T15:00:16.146242",
     "is_stale": false,
     "paper_start_date": "2026-03-16"
   },
@@ -31,7 +31,7 @@
     "demotion_threshold_pct": 18.0,
     "warning_threshold_pct": 12.0,
     "alert": "OK",
-    "last_update": "2026-11-30T15:01:05.432033",
+    "last_update": "2026-12-07T15:00:17.984620",
     "is_stale": false,
     "paper_start_date": "2026-03-16"
   }
