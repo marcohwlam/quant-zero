@@ -5,8 +5,8 @@
   "cash_buffer": 15000,
   "deployed_pct": 40.0,
   "cash_pct": 60.0,
-  "portfolio_drawdown_pct": 0.208,
+  "portfolio_drawdown_pct": 0.306,
   "alert_state": "OK",
-  "as_of_utc": "2026-12-07T21:46:21.201520+00:00",
+  "as_of_utc": "2026-12-09T21:45:38.649096+00:00",
   "active_strategy_count": 2
 }

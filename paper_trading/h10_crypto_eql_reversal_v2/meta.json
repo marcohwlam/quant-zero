@@ -1,8 +1,8 @@
 {
   "strat_id": "h10_crypto_eql_reversal_v2",
   "strategy_name": "H10 Crypto EQL/EQH Liquidity Reversal",
-  "last_updated": "2026-12-09T15:01:02.084676",
-  "run_date": "2026-12-09",
+  "last_updated": "2026-12-10T15:00:15.552289",
+  "run_date": "2026-12-10",
   "dry_run": false,
   "portfolio_value": null,
   "signals": {
@@ -10,7 +10,7 @@
       "signal": 0,
       "signal_type": "flat",
       "gate": {
-        "bar_date": "2026-12-08",
+        "bar_date": "2026-12-09",
         "in_position": false,
         "warmup_ok": true,
         "regime_ok": false,
@@ -26,13 +26,13 @@
       "signal": 0,
       "signal_type": "flat",
       "gate": {
-        "bar_date": "2026-12-08",
+        "bar_date": "2026-12-09",
         "in_position": false,
         "warmup_ok": true,
         "regime_ok": false,
         "eql_zone_count": 1,
         "eqh_zone_count": 1,
-        "near_eql_zone": false,
+        "near_eql_zone": true,
         "near_eqh_zone": false,
         "pending_entry": null,
         "pending_ready": false
