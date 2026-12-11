@@ -1,5 +1,5 @@
 {
-  "strat_id": "bollinger_band_mean_reversion_v1",
+  "strat_id": "testmomentum_etf_momentum_v1",
   "strategy_name": "TestMomentum ETF Momentum",
   "last_updated": "2026-12-11T15:00:39.415417",
   "run_date": "2026-12-11",
@@ -43,5 +43,8 @@
     "capital_allocated": 5000,
     "gate1_approved": null,
     "start_date": null
-  }
+  },
+  "current_drawdown_pct": 6.9238,
+  "peak_value": 5000.0,
+  "max_drawdown_since_paper_start_pct": 6.9238
 }

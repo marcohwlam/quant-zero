@@ -144,7 +144,7 @@ Location: `promoted/registry.json` (repo root subfolder, version-controlled).
             "type": "string",
             "description": "Stable snake_case identifier. Used as paper_trading/<strat_id>/ folder name.",
             "pattern": "^[a-z0-9_]+$",
-            "examples": ["h10_crypto_eql_reversal_v2", "bollinger_band_mean_reversion_v1"]
+            "examples": ["h10_crypto_eql_reversal_v2", "testmomentum_etf_momentum_v1"]
           },
           "name": { "type": "string", "description": "Human-readable name" },
           "version": { "type": "string", "description": "Semver string, e.g. 'v2.0'" },
@@ -550,7 +550,7 @@ quant-zero/
       equity.csv                    # §4.2.1
       trades.csv                    # §4.2.2
       meta.json                     # §4.2.3
-    bollinger_band_mean_reversion_v1/
+    testmomentum_etf_momentum_v1/
       equity.csv
       trades.csv
       meta.json
@@ -579,12 +579,12 @@ quant-zero/
 |-------------|----------------|--------|
 | `broker/strategy_registry.json` | `promoted/registry.json` | Engineering migrates; adds missing `strat_id`, `gate1.*` sub-object, `schema_version` |
 | `broker/paper_trading/h10_trade_log.json` | `paper_trading/h10_crypto_eql_reversal_v2/trades.csv` | Engineering converts JSON array → CSV; maps fields per §4.2.2 |
-| `broker/paper_trading/testmomentum_trade_log.json` | `paper_trading/bollinger_band_mean_reversion_v1/trades.csv` | Same conversion |
+| `broker/paper_trading/testmomentum_trade_log.json` | `paper_trading/testmomentum_etf_momentum_v1/trades.csv` | Same conversion |
 | Existing paper runners | Update to write equity.csv + meta.json | Engineering updates runners to emit canonical files |
 
 `strat_id` assignments for existing strategies:
 - H10 → `h10_crypto_eql_reversal_v2`
-- TestMomentum (BollingerBand) → `bollinger_band_mean_reversion_v1`
+- TestMomentum (BollingerBand) → `testmomentum_etf_momentum_v1`
 
 ---
 

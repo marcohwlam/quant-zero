@@ -13,12 +13,12 @@
     "demotion_threshold_pct": 16.1,
     "warning_threshold_pct": 10.7,
     "alert": "OK",
-    "last_update": "2026-12-09T15:01:02.084676",
+    "last_update": "2026-12-11T21:00:40Z",
     "is_stale": false,
     "paper_start_date": "2026-03-16"
   },
   {
-    "strat_id": "bollinger_band_mean_reversion_v1",
+    "strat_id": "testmomentum_etf_momentum_v1",
     "name": "TestMomentum ETF Momentum",
     "status": "paper",
     "asset_class": "equities",
@@ -27,11 +27,11 @@
     "oos_sharpe": 1.1,
     "paper_sharpe": null,
     "backtest_mdd_pct": 12.0,
-    "current_drawdown_pct": 0.0,
+    "current_drawdown_pct": 6.9238,
     "demotion_threshold_pct": 18.0,
     "warning_threshold_pct": 12.0,
     "alert": "OK",
-    "last_update": "2026-12-09T15:01:04.152020",
+    "last_update": "2026-12-11T15:00:39.415417",
     "is_stale": false,
     "paper_start_date": "2026-03-16"
   }

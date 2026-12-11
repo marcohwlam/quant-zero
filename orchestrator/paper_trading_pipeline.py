@@ -105,10 +105,23 @@ def write_trades_csv(strat_id: str, trade_log: list) -> None:
 
 
 def write_meta_json(strat_id: str, meta: dict) -> None:
-    """Write meta.json for a strategy."""
+    """Write meta.json for a strategy, preserving runner-owned keys.
+
+    Runners such as testmomentum_paper_runner write current_drawdown_pct, peak_value
+    and open_positions to the same file. Overwriting dropped them and the dashboard
+    leaderboard fell back to 0.0 drawdown (QUA-1107).
+    """
     path = _strat_dir(strat_id) / "meta.json"
+    merged = {}
+    if path.exists():
+        try:
+            with open(path) as f:
+                merged = json.load(f)
+        except (OSError, ValueError):
+            merged = {}
+    merged.update(meta)
     with open(path, "w") as f:
-        json.dump(meta, f, indent=2, default=str)
+        json.dump(merged, f, indent=2, default=str)
 
 
 # ── Health Check ───────────────────────────────────────────────────────────────
@@ -286,7 +299,7 @@ def run_testmomentum(client, dry_run: bool) -> dict:
 STRATEGY_RUNNERS = {
     # Canonical strat_ids from promoted/registry.json
     "h10_crypto_eql_reversal_v2": run_h10,
-    "bollinger_band_mean_reversion_v1": run_testmomentum,
+    "testmomentum_etf_momentum_v1": run_testmomentum,
     # Legacy names from broker/strategy_registry.json (fallback)
     "h10_cryptoeqlreversal_v2": run_h10,
     "testmomentum": run_testmomentum,
