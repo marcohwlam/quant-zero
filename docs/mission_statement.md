@@ -124,6 +124,12 @@ after a formal review.
    a full review before resuming.
 10. No agent can execute a live trade. All live order routing requires explicit CEO approval
     or a pre-approved automated rule that the CEO has reviewed and signed off on.
+11. Volatility targeting. Each strategy's capital allocation targets 10% annualized
+    volatility. Position size = min(1.0, target_vol / realized_vol) x base_allocation.
+    The Risk Director is alerted when any strategy's realized vol exceeds 1.5x target.
+12. Correlation limits. If two active strategies have a 30-day rolling return correlation
+    above 0.6 (minimum 20 overlapping observations), their combined capital allocation
+    must not exceed 25% of total capital.
 
 ---
 
