@@ -1,0 +1,10 @@
+{
+ "strategy": "TestMomentum",
+ "period": "2018-01-01 to 2023-12-31",
+ "backtest_expected_vol": 0.2355,
+ "backtest_spy_beta": 0.995,
+ "sharpe": 0.863,
+ "max_drawdown": -0.2954,
+ "n_days": 1509,
+ "avg_daily_turnover": 0.0769
+}
