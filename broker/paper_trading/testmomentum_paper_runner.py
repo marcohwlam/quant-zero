@@ -215,6 +215,24 @@ def compute_strategy_value(client, trade_log: list) -> float:
     return CAPITAL + realized + unrealized
 
 
+def compute_open_positions(positions: list) -> list:
+    """Open UNIVERSE positions as [{ticker, qty, market_value, unrealized_pl}] (QUA-1104).
+
+    `invested` in equity.csv and meta.json is the sum of market_value over these rows.
+    """
+    out = []
+    for pos in positions or []:
+        sym = pos.get("symbol")
+        if sym in UNIVERSE and float(pos.get("qty", 0) or 0) != 0:
+            out.append({
+                "ticker": sym,
+                "qty": float(pos.get("qty", 0) or 0),
+                "market_value": round(abs(float(pos.get("market_value", 0) or 0)), 2),
+                "unrealized_pl": round(float(pos.get("unrealized_pl", 0) or 0), 2),
+            })
+    return out
+
+
 # ── Trade Log ─────────────────────────────────────────────────────────────────
 
 def load_trade_log() -> list:
@@ -261,7 +279,8 @@ def _ensure_canonical_headers():
             _csv.writer(f).writerow(TRADES_COLUMNS)
 
 
-def write_canonical_equity(account_value: float, signal_count: int, trade_count: int = 0):
+def write_canonical_equity(account_value: float, signal_count: int, trade_count: int = 0,
+                           open_positions: list = None):
     """Append one equity row for today. Dedup on date — latest wins (spec §4.2.1)."""
     import csv as _csv
     _ensure_canonical_headers()
@@ -289,8 +308,8 @@ def write_canonical_equity(account_value: float, signal_count: int, trade_count:
         prev_peak = INITIAL_CAPITAL
 
     portfolio_value = account_value if account_value > 0 else prev_value
-    cash = portfolio_value
-    invested = 0.0
+    invested = sum(p["market_value"] for p in (open_positions or []))  # QUA-1104
+    cash = portfolio_value - invested
     daily_pnl = portfolio_value - prev_value
     cumulative_pnl = prev_cum_pnl + daily_pnl
     cumulative_return_pct = (portfolio_value / INITIAL_CAPITAL - 1) * 100
@@ -369,6 +388,7 @@ def write_canonical_meta(
     signals: dict,
     execution_log: list,
     signal_count: int,
+    open_positions: list = None,
 ):
     """Overwrite meta.json with current runner state (spec §4.2.3)."""
     from datetime import timezone as _tz
@@ -421,6 +441,7 @@ def write_canonical_meta(
     last_sig_signals = {t: ("momentum_long" if t in buy_tickers else "flat") for t in UNIVERSE}
 
     import json as _json
+    invested = sum(p["market_value"] for p in (open_positions or []))  # QUA-1104
     meta = {
         "strat_id": STRAT_ID,
         "last_update": datetime.now(_tz.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -428,8 +449,8 @@ def write_canonical_meta(
         "paper_start_date": PAPER_START_DATE,
         "initial_capital": INITIAL_CAPITAL,
         "current_portfolio_value": round(portfolio_value, 2),
-        "current_cash": round(portfolio_value, 2),
-        "current_invested": 0.0,
+        "current_cash": round(portfolio_value - invested, 2),
+        "current_invested": round(invested, 2),
         "cumulative_pnl": round(cumulative_pnl, 2),
         "cumulative_return_pct": round(cumulative_return_pct, 4),
         "current_drawdown_pct": round(current_drawdown_pct, 4),
@@ -444,7 +465,7 @@ def write_canonical_meta(
         "rolling_sharpe_since_start": None,
         "status": status,
         "alert": alert,
-        "open_positions": [],
+        "open_positions": open_positions or [],
         "last_signal_evaluation": {
             "timestamp": datetime.now(_tz.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "signals": last_sig_signals,
@@ -574,8 +595,9 @@ def main(dry_run: bool = False, shortfall_report_only: bool = False):
         if (r.get("action") or "").lower() in {"buy", "sell", "close"}
         and r.get("fill_qty") is not None and float(r.get("fill_qty") or 0) > 0
     )
-    write_canonical_equity(account_value, signal_count, fill_count)
-    write_canonical_meta(account_value, signals, execution_log, signal_count)
+    open_positions = compute_open_positions(client.get_positions())
+    write_canonical_equity(account_value, signal_count, fill_count, open_positions)
+    write_canonical_meta(account_value, signals, execution_log, signal_count, open_positions)
 
     # 7. Summary
     summary = {
