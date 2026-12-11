@@ -181,3 +181,9 @@ date,ticker,signal,signal_type,target_notional,has_position,action,order_id,fill
 2026-12-09 16:30:40,ETH-USD,0,flat,0.0,False,flat,,,,,,,True
 2026-12-10 15:00:15,BTC-USD,0,flat,0.0,False,flat,,,,,,,False
 2026-12-10 15:00:15,ETH-USD,0,flat,0.0,False,flat,,,,,,,False
+2026-12-10 15:01:05,BTC-USD,0,flat,0.0,False,flat,,,,,,,False
+2026-12-10 15:01:05,ETH-USD,0,flat,0.0,False,flat,,,,,,,False
+2026-12-11 15:00:33,BTC-USD,0,flat,0.0,False,flat,,,,,,,False
+2026-12-11 15:00:33,ETH-USD,0,flat,0.0,False,flat,,,,,,,False
+2026-12-11 15:00:37,BTC-USD,0,flat,0.0,False,flat,,,,,,,False
+2026-12-11 15:00:37,ETH-USD,0,flat,0.0,False,flat,,,,,,,False
